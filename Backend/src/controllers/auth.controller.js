@@ -53,11 +53,11 @@ export const Logincontroller = async (req, res) => {
     const { email, password } = req.body;
     const UserExist = await User.findOne({ email });
     if (!UserExist) {
-      res.status(401).json({ msg: "Invalid email and password." });
+      return res.status(401).json({ msg: "Invalid email and password." });
     }
     const ComparePassword = await bcrypt.compare(password, UserExist.password);
     if (!ComparePassword) {
-      res.status(401).json({ msg: "Invalid email and password." });
+      return res.status(401).json({ msg: "Invalid email and password." });
     }
     const accesstoken = await CreateAccessToken({ userId: UserExist._id });
     const refreshtoken = await CreateRefreshToken({ userId: UserExist._id });
@@ -119,7 +119,6 @@ export const Getmecontroller = async (req, res) => {
           email: user.email,
           name: user.name,
           id: user._id,
-          role: user.role,
         },
       },
     });
